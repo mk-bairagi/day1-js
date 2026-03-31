@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tip Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      background: #0f0f0f;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 6px;
+      margin-top: 1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #555; }
+
+    .quick-tips {
+      display: flex;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .tip-btn {
+      flex: 1;
+      padding: 8px;
+      background: #222;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #888;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tip-btn:hover, .tip-btn.active {
+      background: white;
+      color: black;
+      border-color: white;
+    }
+
+    button#calcBtn {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 13px;
+      background: white;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    button#calcBtn:hover { opacity: 0.85; }
+
+    .results {
+      margin-top: 1.5rem;
+      background: #111;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: none;
+    }
+
+    .results.show { display: block; }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #222;
+      font-size: 0.95rem;
+    }
+
+    .result-row:last-child { border-bottom: none; }
+    .result-row span:first-child { color: #888; }
+    .result-row span:last-child { font-weight: 600; color: white; }
+    .result-row.total span:last-child { color: #4ade80; font-size: 1.1rem; }
+
+    .error {
+      color: #f87171;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .error.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tip Calculator</h1>
+
+    <label>Bill Amount (₹)</label>
+    <input type="number" id="bill" placeholder="e.g. 1500" min="0">
+
+    <label>Tip Percentage</label>
+    <input type="number" id="tipPercent" placeholder="e.g. 10" min="0" max="100">
+
+    <div class="quick-tips">
+      <button class="tip-btn" data-tip="10">10%</button>
+      <button class="tip-btn" data-tip="15">15%</button>
+      <button class="tip-btn" data-tip="18">18%</button>
+      <button class="tip-btn" data-tip="20">20%</button>
+    </div>
+    <lable> Split between </lable>
+    <input type="number" id="people" placeholder="Number of people" min ="1" value="1">
+    <div class="error" id="error">Please enter a valid bill amount.</div>
+
+    <button id="calcBtn">Calculate</button>
+
+    <div class="results" id="results">
+      <div class="result-row">
+        <span>Bill</span>
+        <span id="billResult">—</span>
+      </div>
+      <div class="result-row">
+        <span>Tip</span>
+        <span id="tipResult">—</span>
+      </div>
+      <div class="result-row total">
+        <span>Total</span>
+        <span id="totalResult">—</span>
+      </div>
+    </div>
+  </div>
+  <div class="result-row">
+    <span>Per person</span>
+    <span id="perPerson">—</span>
+  </div>
+  <script src="tip.js"></script>
+</body>
+</html>
